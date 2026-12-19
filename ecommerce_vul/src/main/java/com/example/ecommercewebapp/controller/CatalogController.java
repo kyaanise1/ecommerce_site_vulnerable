@@ -36,28 +36,22 @@ public class CatalogController {
     @GetMapping("/catalog/product")
     public String productDetail(@RequestParam String id, Model model) {
         String sql = "SELECT id, product_name, expiration_date, voucher_discount, " +
-                "no_of_quantity, product_price, image_url FROM products WHERE id = '" + id + "'";
+                "no_of_quantity, product_price, image_url FROM products WHERE id = ?";
 
         List<Map<String, Object>> rows;
         try {
-            rows = jdbcTemplate.queryForList(sql);
+            rows = jdbcTemplate.queryForList(sql, id);
         } catch (Exception e) {
-            model.addAttribute("error", "Database error: " + e.getMessage());
-            model.addAttribute("debugSql", sql);
+            model.addAttribute("error", "A database error occurred.");
             return "product";
         }
 
         if (rows.isEmpty()) {
-            model.addAttribute("notFoundMessage", "No product found for id: " + id);
+            model.addAttribute("notFoundMessage", "No product found.");
             return "product";
         }
 
         model.addAttribute("product", rows.get(0));
-        // If the injection returns extra columns/rows (e.g. via UNION SELECT),
-        // surface them too so the technique is visibly rewarded.
-        if (rows.size() > 1) {
-            model.addAttribute("extraRows", rows.subList(1, rows.size()));
-        }
         return "product";
     }
 }
