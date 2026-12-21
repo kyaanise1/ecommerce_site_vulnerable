@@ -30,7 +30,7 @@ services:
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: P@ssw0rd123
     ports:
-      - "127.0.0.1:8084:8080"
+      - "0.0.0.0:8084:8080"
 
 volumes:
   pgdata:
